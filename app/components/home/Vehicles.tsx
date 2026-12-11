@@ -6,6 +6,7 @@ import { usePathname } from 'next/navigation';
 import styles from './Vehicles.module.css';
 import { Users, Luggage } from 'lucide-react';
 import { VehiclesService } from './VehiclesService';
+import { Reveal, StaggerContainer, StaggerItem } from '../MotionPrimitives';
 
 interface FleetItem {
   id: number;
@@ -161,7 +162,7 @@ export default function Vehicles({ initialFleet = [] }: VehiclesProps) {
           </div>
         )}
 
-        <div className={styles.headerArea}>
+        <Reveal className={styles.headerArea} y={24}>
           <p className={styles.eyebrow}>{searchDetails ? 'STEP 2: SELECT VEHICLE' : 'EXECUTIVE FLEET'}</p>
           <h2 className={styles.title}>
             {searchDetails ? 'Select Your Chauffeur' : 'Our Luxury Fleet'}
@@ -172,9 +173,9 @@ export default function Vehicles({ initialFleet = [] }: VehiclesProps) {
               safety, and presence on the road.
             </p>
           )}
-        </div>
+        </Reveal>
         
-        <div className={styles.grid}>
+        <StaggerContainer className={styles.grid} staggerDelay={0.1}>
           {vehiclesToShow.map((v) => {
             const details = getVehicleDetails(v.heading);
             const displayPassengers = v.passengers ?? details.capacity;
@@ -182,44 +183,46 @@ export default function Vehicles({ initialFleet = [] }: VehiclesProps) {
             const cleanImgUrl = v.imageUrl ? v.imageUrl.replace('/uploadv', '/upload/v') : '/vehicle_sedan.png';
 
             return (
-              <div key={v.id} className={styles.card}>
-                <div className={styles.imageWrap}>
-                  <Image
-                    src={cleanImgUrl}
-                    alt={`${v.heading} - Luxury Chauffeur Fleet & Airport Transfers Ireland`}
-                    fill
-                    sizes="(max-width: 768px) 100vw, 50vw"
-                    className={styles.image}
-                  />
-                  <div className={styles.overlay}>
-                    <button 
-                      className={styles.hoverBookBtn}
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        handleSelectVehicle(v);
-                      }}
-                    >
-                      Book Now
-                    </button>
-                  </div>
-                </div>
-                <div className={styles.content}>
-                  <h3>{v.heading}</h3>
-                  <div className={styles.features}>
-                    <div className={styles.feature}>
-                      <Users size={18} />
-                      <p>{typeof displayPassengers === 'number' ? `${displayPassengers} Passengers` : displayPassengers}</p>
-                    </div>
-                    <div className={styles.feature}>
-                      <Luggage size={18} />
-                      <p>{typeof displayBags === 'number' ? `${displayBags} Large Bags` : displayBags}</p>
+              <StaggerItem key={v.id} style={{ display: 'flex' }}>
+                <div className={styles.card} style={{ width: '100%' }}>
+                  <div className={styles.imageWrap}>
+                    <Image
+                      src={cleanImgUrl}
+                      alt={`${v.heading} - Luxury Chauffeur Fleet & Airport Transfers Ireland`}
+                      fill
+                      sizes="(max-width: 768px) 100vw, 50vw"
+                      className={styles.image}
+                    />
+                    <div className={styles.overlay}>
+                      <button 
+                        className={styles.hoverBookBtn}
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          handleSelectVehicle(v);
+                        }}
+                      >
+                        Book Now
+                      </button>
                     </div>
                   </div>
+                  <div className={styles.content}>
+                    <h3>{v.heading}</h3>
+                    <div className={styles.features}>
+                      <div className={styles.feature}>
+                        <Users size={18} />
+                        <p>{typeof displayPassengers === 'number' ? `${displayPassengers} Passengers` : displayPassengers}</p>
+                      </div>
+                      <div className={styles.feature}>
+                        <Luggage size={18} />
+                        <p>{typeof displayBags === 'number' ? `${displayBags} Large Bags` : displayBags}</p>
+                      </div>
+                    </div>
+                  </div>
                 </div>
-              </div>
+              </StaggerItem>
             );
           })}
-        </div>
+        </StaggerContainer>
       </div>
     </section>
   );

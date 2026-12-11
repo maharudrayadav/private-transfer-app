@@ -1,7 +1,9 @@
 'use client';
 
 import { useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
 import styles from './FAQ.module.css';
+import { LUXURY_EASE, Reveal, StaggerContainer, StaggerItem } from '../MotionPrimitives';
 
 const faqs = [
   {
@@ -29,37 +31,54 @@ export default function FAQ() {
     <section className={styles.section}>
       <div className="container">
         <div className={styles.inner}>
-          <div className={styles.left}>
+          <Reveal className={styles.left} x={-18} y={0}>
             <p className={styles.eyebrow}>FAQs</p>
             <h2 className={styles.heading}>Frequently Asked Questions</h2>
             <p className={styles.sub}>
-              Everything you need to know before your journey. Can't find an answer?{' '}
+              Everything you need to know before your journey. Can&apos;t find an answer?{' '}
               <a href="/contact">Get in touch.</a>
             </p>
-          </div>
+          </Reveal>
 
-          <div className={styles.right}>
-            {faqs.map((item, i) => (
-              <div
-                key={i}
-                className={`${styles.item} ${open === i ? styles.itemOpen : ''}`}
-              >
-                <button
-                  className={styles.question}
-                  onClick={() => setOpen(open === i ? null : i)}
-                  aria-expanded={open === i}
-                >
-                  <span>{item.q}</span>
-                  <span className={`${styles.icon} ${open === i ? styles.iconOpen : ''}`}>
-                    +
-                  </span>
-                </button>
-                <div className={styles.answerWrap} style={{ maxHeight: open === i ? '200px' : '0' }}>
-                  <p className={styles.answer}>{item.a}</p>
-                </div>
-              </div>
-            ))}
-          </div>
+          <StaggerContainer className={styles.right} staggerDelay={0.08}>
+            {faqs.map((item, i) => {
+              const isOpen = open === i;
+              return (
+                <StaggerItem key={i} y={14}>
+                  <div className={`${styles.item} ${isOpen ? styles.itemOpen : ''}`}>
+                    <button
+                      className={styles.question}
+                      onClick={() => setOpen(isOpen ? null : i)}
+                      aria-expanded={isOpen}
+                    >
+                      <span>{item.q}</span>
+                      <motion.span
+                        className={styles.icon}
+                        animate={{ rotate: isOpen ? 45 : 0 }}
+                        transition={{ duration: 0.28, ease: LUXURY_EASE }}
+                      >
+                        +
+                      </motion.span>
+                    </button>
+                    <AnimatePresence initial={false}>
+                      {isOpen && (
+                        <motion.div
+                          key="faq-answer"
+                          initial={{ height: 0, opacity: 0 }}
+                          animate={{ height: 'auto', opacity: 1 }}
+                          exit={{ height: 0, opacity: 0 }}
+                          transition={{ duration: 0.34, ease: LUXURY_EASE }}
+                          className={styles.answerWrap}
+                        >
+                          <p className={styles.answer}>{item.a}</p>
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
+                  </div>
+                </StaggerItem>
+              );
+            })}
+          </StaggerContainer>
         </div>
       </div>
     </section>

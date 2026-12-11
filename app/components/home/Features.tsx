@@ -1,5 +1,8 @@
+'use client';
+
 import { ShieldCheck, Banknote, Car } from 'lucide-react';
 import styles from './Features.module.css';
+import { Reveal, StaggerContainer, StaggerItem } from '../MotionPrimitives';
 
 const features = [
   { icon: <ShieldCheck />, title: 'Safety First',           desc: 'Travel with fully licensed and insured professional drivers, ensuring the highest safety standards.' },
@@ -11,16 +14,20 @@ export default function Features() {
   return (
     <section className={styles.section}>
       <div className="container">
-        <h2 className={`section-title ${styles.center}`}>Experience Travel Tailored Just for You</h2>
-        <div className={styles.grid}>
+        <Reveal y={22}>
+          <h2 className={`section-title ${styles.center}`}>Experience Travel Tailored Just for You</h2>
+        </Reveal>
+        <StaggerContainer className={styles.grid} staggerDelay={0.12}>
           {features.map((f, i) => (
-            <div key={i} className={styles.card}>
-              <div className={styles.icon}>{f.icon}</div>
-              <h3>{f.title}</h3>
-              <p>{f.desc}</p>
-            </div>
+            <StaggerItem key={i} style={{ display: 'flex' }}>
+              <div className={styles.card} style={{ width: '100%' }}>
+                <div className={styles.icon}>{f.icon}</div>
+                <h3>{f.title}</h3>
+                <p>{f.desc}</p>
+              </div>
+            </StaggerItem>
           ))}
-        </div>
+        </StaggerContainer>
       </div>
     </section>
   );

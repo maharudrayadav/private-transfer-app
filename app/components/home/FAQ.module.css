@@ -88,17 +88,11 @@
   color: var(--primary);
   flex-shrink: 0;
   line-height: 1;
-  transition: transform 0.3s ease;
   display: inline-block;
-}
-
-.iconOpen {
-  transform: rotate(45deg);
 }
 
 .answerWrap {
   overflow: hidden;
-  transition: max-height 0.35s ease;
 }
 
 .answer {
